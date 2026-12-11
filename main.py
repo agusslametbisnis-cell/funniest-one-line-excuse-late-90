@@ -20,6 +20,9 @@ def main() -> None:
     text = EXCUSE.strip()
     assert "\n" not in text, "entry must be a single line"
     assert 1 <= len(text) <= 200, f"entry must be 1-200 chars, got {len(text)}"
+    # Scorer validity: not only white space, and no links in the line.
+    assert text.strip(), "entry must not be only white space"
+    assert "http" not in text.lower(), "no links allowed"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
